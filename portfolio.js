@@ -1,4 +1,44 @@
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const effectsLink = document.querySelector('.effects-link');
+const preference = new URLSearchParams(location.search).get('effects');
+let forceEffects = preference === 'on';
+try {
+    if (preference === 'on') localStorage.setItem('portfolio-effects', 'on');
+    if (preference === 'system') localStorage.removeItem('portfolio-effects');
+    if (!preference) forceEffects = localStorage.getItem('portfolio-effects') === 'on';
+} catch { /* The current URL still works when browser storage is unavailable. */ }
+
+const motion = {
+    get matches() { return systemMotion.matches && !forceEffects; }
+};
+document.documentElement.classList.toggle('effects-on', forceEffects);
+function updateEffectsLink() {
+    effectsLink.hidden = !systemMotion.matches;
+    effectsLink.textContent = forceEffects ? 'Use system motion' : 'Enable effects';
+    effectsLink.href = forceEffects ? '?effects=system' : '?effects=on';
+}
+updateEffectsLink();
+systemMotion.addEventListener('change', updateEffectsLink);
+
+// A direct effects preview also works when browser styles disable CSS animations.
+if (forceEffects) {
+    const target = document.querySelector('.roles .auto-type');
+    const words = Array.from(document.querySelectorAll('.auto-type'), item => item.textContent);
+    let word = 0;
+    let deleting = true;
+    function tick() {
+        const length = target.textContent.length + (deleting ? -1 : 1);
+        target.textContent = words[word].slice(0, length);
+        if (!length) {
+            word = (word + 1) % words.length;
+            deleting = false;
+        } else if (length === words[word].length) {
+            deleting = true;
+        }
+        setTimeout(tick, length === words[word].length ? 1200 : deleting ? 35 : 72);
+    }
+    setTimeout(tick, 600);
+}
 
 const scriptURL = 'https://script.google.com/macros/s/AKfycbwm_G5kSR5d4FwxOSLl-bzzaAqGA1mIJbwi_yVpv5tqey_-FCm3zHMXLa56pH1Pn2WZ/exec';
 
@@ -40,7 +80,7 @@ tabs.forEach((tab, index) => {
     };
 });
 
-if (!motion.matches && 'IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -111,6 +151,17 @@ function createReveal() {
     const drops = [];
     let width, height, radius, frame, last, previous, visible = true, intro = 0;
 
+    let idleTimer;
+    function queueSweep() {
+        clearTimeout(idleTimer);
+        if (!visible || motion.matches) return;
+        idleTimer = setTimeout(() => {
+            intro = performance.now();
+            previous = null;
+            schedule();
+        }, 4800);
+    }
+
     function schedule() {
         if (visible && !frame && width && !motion.matches) frame = requestAnimationFrame(draw);
     }
@@ -161,7 +212,7 @@ function createReveal() {
             previous = null;
         }
         while (drops.length && time - drops[0].time > 1250) drops.shift();
-        if (!drops.length) return;
+        if (!drops.length) { queueSweep(); return; }
         ink.setTransform(field.width / width, 0, 0, field.height / height, 0, 0);
         ink.clearRect(0, 0, width, height);
         ink.globalCompositeOperation = 'lighter';
@@ -200,6 +251,7 @@ function createReveal() {
             previous = null;
             return;
         }
+        clearTimeout(idleTimer);
         intro = -Infinity;
         const now = performance.now();
         if (now - last > 120) previous = null;
@@ -209,9 +261,10 @@ function createReveal() {
     hero.addEventListener('pointermove', follow, { passive: true });
     hero.addEventListener('pointerdown', follow, { passive: true });
     hero.addEventListener('pointerleave', () => previous = null);
-    motion.addEventListener('change', () => { if (photo.naturalWidth) resize(); });
+    systemMotion.addEventListener('change', () => { if (photo.naturalWidth) resize(); });
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
+        if (!visible) clearTimeout(idleTimer);
         if (visible) schedule();
     }).observe(hero);
     photo.onload = () => {

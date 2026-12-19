@@ -419,7 +419,7 @@ form button { justify-self: start; }
 .delay-control output { margin-left: auto; color: var(--orange); font-variant-numeric: tabular-nums; }
 #delay { width: 100%; height: 30px; padding: 0; background: none; accent-color: var(--pink); cursor: pointer; }
 
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+@media (hover:hover) {
     .services-list > div::after, .work::after {
         content: '';
         position: absolute;
@@ -483,7 +483,28 @@ form button { justify-self: start; }
     #dock a { padding: 9px 1.85vw; font-size: clamp(11px, 3vw, 14px); }
 }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
-    .work:is(:hover,:focus-within) :is(.preview,.chat-preview), :is(.explore,.btn,.layer a):hover { transform: none; }
+    html:not(.effects-on) { scroll-behavior: auto; }
+    html:not(.effects-on) :is(*), html:not(.effects-on) *::before, html:not(.effects-on) *::after { transition: none !important; animation: none !important; }
+    html:not(.effects-on) :is(.preview,.chat-preview,.explore,.btn,.layer a) { transform: none; }
+}
+
+.effects-link {
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    border-radius: 30px;
+    border: 1px solid var(--pink);
+    background: #161119e6;
+}
+.effects-on .roles .auto-type { display: none; animation: none; }
+.effects-on .roles .auto-type:nth-child(2) {
+    display: block;
+    width: fit-content;
+    min-height: 1.35em;
+    border-right: 2px solid var(--orange);
+}
+@media (prefers-reduced-motion: reduce) {
+    html:not(.effects-on) .services-list > div::after,
+    html:not(.effects-on) .work::after { display: none; }
 }
