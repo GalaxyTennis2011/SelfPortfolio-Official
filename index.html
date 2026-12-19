@@ -5,33 +5,50 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
-    <link rel="stylesheet" href="portfolio.css">
-    <script src="https://kit.fontawesome.com/23d3ce29b6.js" crossorigin="anonymous"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Poppins&display=swap');
-    </style>
+    <title>Aaryan Patel | Portfolio</title>
+    <link rel="stylesheet" href="portfolio.css?v=12">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 
 <body>
+    <div id="dock" role="navigation" aria-label="Page sections">
+        <span class="dock-pill" aria-hidden="true"></span>
+        <a href="#header">Home</a>
+        <a href="#about">About</a>
+        <a href="#Services">What I do</a>
+        <a href="#portfolio">Work</a>
+        <a href="#contact">Contact</a>
+    </div>
     <div id="header">
+        <div class="hero-photo" aria-hidden="true"></div>
         <div class="container">
             <nav>
-                <img src="Aaryan (1).png" class="logo">
+                <img src="Aaryan (1).png" class="logo" alt="Aaryan Patel">
                 <ul id="sidemenu">
                     <li><a href='#header'>Home</a></li>
                     <li><a href='#about'>About</a></li>
-                    <li><a href='#Services'>Services</a></li>
+                    <li><a href='#Services'>What I Do</a></li>
                     <li><a href='#portfolio'>My Work</a></li>
-                    <li><a href='#pictures'>Pictures</a></li>
                     <li><a href='#contact'>Contact Me</a></li>
-                    <i class="fas fa-solid fa-xmark" onclick="closemenu()"></i>
+                    <li><button class="menu-toggle" aria-label="Close menu">×</button></li>
                 </ul>
-                <i class="fas fa-solid fa-bars" onclick="openmenu()"></i>
+                <button class="menu-toggle" aria-controls="sidemenu" aria-expanded="false" aria-label="Open menu">☰</button>
             </nav>
             <div class="header-text">
-                <h3><span class="auto-type"></span></h3>
-                <h1>Hi, I'm <span>Aaryan</span><br>Patel from New Jersey</h1>
+                <p class="intro">Hi, I’m</p>
+                <h1>Aaryan <em>Patel</em></h1>
+                <div class="roles">
+                    <span class="sr-only">Peddie student, Java developer, robotics team member and tennis player</span>
+                    <span aria-hidden="true" class="auto-type" style="--letters:14; --delay:-1.2s">Peddie student</span>
+                    <span aria-hidden="true" class="auto-type" style="--letters:14; --delay:1.8s">Java developer</span>
+                    <span aria-hidden="true" class="auto-type" style="--letters:20; --delay:4.8s">Robotics team member</span>
+                    <span aria-hidden="true" class="auto-type" style="--letters:13; --delay:7.8s">Tennis player</span>
+                </div>
+                <p class="lead">I’m a student from New Jersey. I build tools that help students find mentors and work through tough questions.</p>
+                <div class="actions">
+                    <a class="explore" href="#portfolio">Explore my work <span aria-hidden="true">↓</span></a>
+                    <a class="story" href="#about">About me ↘</a>
+                </div>
             </div>
         </div>
     </div>
@@ -41,36 +58,37 @@
         <div class="container">
             <div class="row">
                 <div class="about-col-1">
-                    <img src="IMG_1733.jpeg">
+                    <img src="IMG_1733.jpeg" alt="Aaryan Patel">
                 </div>
                 <div class="about-col-2">
-                    <h1 class="sub-title">About Me</h1>
-                    <p>Aaryan is a tech-savvy innovator with a passion for building smarter tools, like AI chatbots that actually think. Whether it's cracking tough geometry proofs or dominating the tennis court, Aaryan thrives on challenge and creativity. Always curious and always leveling up, Aaryan is all about pushing limits in school, sports, and code.</p>
+                    <h2 class="sub-title">About Me</h2>
+                    <p>At The Peddie School, I split my time between writing Java, competing in robotics, and playing tennis. I like problems where a small change makes a big difference. In STEMBridge, for example, one scheduling conflict can change which mentor I’d recommend.</p>
                     
+                    <a class="story" href="#stembridge" id="start-match">Try the mentor match ↓</a>
                     <div class="tab-titles">
-                        <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                        <p class="tab-links" onclick="opentab('experience')">Hobbies</p>
-                        <p class="tab-links" onclick="opentab('eduction')">Eduction</p>
+                        <button class="tab-links active-link" aria-pressed="true" aria-controls="skills">Skills</button>
+                        <button class="tab-links" aria-pressed="false" aria-controls="experience">Hobbies</button>
+                        <button class="tab-links" aria-pressed="false" aria-controls="education">Education</button>
                     </div>
                     <div class="tab-contents active-tab" id="skills">
                         <ul>
-                            <li><span>UI/UX</span><br>Designing Web/App Interfaces</li>
-                            <li><span>Web Development</span><br>Web/App Development</li>
-                            <li><span>App Development</span><br>Building Android/IOS Apps</li>
+                            <li><span>Backend</span><br>Java and Spring Boot</li>
+                            <li><span>Frontend</span><br>Angular, HTML, CSS and JavaScript</li>
+                            <li><span>App Development</span><br>Android and iOS interfaces</li>
                         </ul>
                     </div>
                     <div class="tab-contents" id="experience">
                         <ul>
-                            <li><span>Tennis</span><br>2021-Now</li>
-                            <li><span>Coding</span><br>2020-Now</li>
+                            <li><span>Tennis</span><br>2021 – present</li>
+                            <li><span>Coding</span><br>2020 – present</li>
                             <li><span>Debate</span><br>2023-2025</li>
                         </ul>
                     </div>
-                    <div class="tab-contents" id="eduction">
+                    <div class="tab-contents" id="education">
                         <ul>
                             <li><span>OakTree - Applegarth Elementary</span><br>2017-2022</li>
                             <li><span>The Hun School of Princeton</span><br>2022-2025</li>
-                            <li><span>The peddie School</span><br>2025-Now</li>
+                            <li><span>The Peddie School</span><br>2025 – present</li>
                         </ul>
                     </div>
                 </div>
@@ -82,29 +100,36 @@
 
     <div id="Services">
         <div class="container">
-            <h1 class="sub-title">My Services</h1>
+            <h2 class="sub-title">What I Do</h2>
             <div class="services-list">
                 <div>
-                    <i class="fa-solid fa-code"></i>
-                    <h2>Web Design</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-                    aliqua.</p>
-                    <a href="#">Learn More</a>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+                    <h3>Software Development</h3>
+                    <p>I build in Java. For STEMBridge, I wrote the matching logic that scores how well a mentor fits a student’s subjects, schedule, and learning preferences.</p>
+                    <figure class="viz bars" aria-hidden="true"><span style="--h:100%;--n:0"></span><span style="--h:87%;--n:1"></span><span style="--h:64%;--n:2"></span><span style="--h:78%;--n:3"></span><span style="--h:52%;--n:4"></span><span style="--h:70%;--n:5"></span><span style="--h:60%;--n:6"></span><figcaption>7 matching factors · example</figcaption></figure>
+                    <a href="#stembridge">See STEMBridge →</a>
                 </div>
                 <div>
-                    <i class="fa-solid fa-crop"></i>
-                    <h2>UI/UX Design</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-                        aliqua.</p>
-                    <a href="#">Learn More</a>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2v16h16M2 6h16v16M9 15 21 3"/></svg>
+                    <h3>Web Development</h3>
+                    <p>I connect backend logic to interfaces people can use. In STEMBridge, I use Angular to show students their recommended mentors and explain each match.</p>
+                    <figure class="viz chips" aria-hidden="true"><figcaption>Example recommendations</figcaption><span class="chip top">Maya <b>86</b></span><span class="chip">Leo <b>82</b></span></figure>
+                    <a href="#stembridge">See STEMBridge →</a>
                 </div>
-                <div>
-                    <i class="fa-brands fa-app-store"></i>
-                    <h2>App Design</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna
-                        aliqua.</p>
-                    <a href="#">Learn More</a>
-                </div>
+                <div class="robotics">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h16v12H4zM12 4v4M9 13v1m6-1v1M2 12v4m20-4v4"/></svg>
+                    <h3>Robotics</h3>
+                    <p>I compete in robotics and practice driving in simulation. I enjoy figuring out how a robot responds to a driver’s decisions under match pressure. Adjust the delay to see how far the robot’s steering can lag behind the driver.</p>
+                    <figure class="viz wave">
+                        <figcaption>Steering example</figcaption>
+                        <svg aria-hidden="true" viewBox="0 0 300 70" preserveAspectRatio="none"><path pathLength="1" d="M0 55 C30 55 40 12 75 12 S120 55 150 55 S200 14 235 14 S280 40 300 30"/><path class="b" pathLength="1" d="M0 55 C30 55 40 12 75 12 S120 55 150 55 S200 14 235 14 S280 40 300 30" transform="translate(18 0)"/></svg>
+                        <div class="legend"><span>Driver input</span><span>Robot response</span></div>
+                        <div class="delay-control" hidden>
+                            <label for="delay">Response delay</label>
+                            <output for="delay">120 ms</output>
+                            <input id="delay" type="range" min="0" max="400" step="20" value="120">
+                        </div>
+                    </figure>
                 </div>
             </div>
         </div>
@@ -114,52 +139,50 @@
 
     <div id="portfolio">
         <div class="container">
-            <h1 class="sub-title">My Work</h1>
+            <h2 class="sub-title">My Work</h2>
             <div class="work-list">
-                <div class="work">
-                    <img src="work-1.png">
+                <article class="work" id="stembridge">
+                    <div class="preview">
+                        <small>EXAMPLE MENTOR MATCH</small>
+                        <strong>88%</strong>
+                        Subject <meter min="0" max="100" value="98">98%</meter>
+                        Schedule <meter min="0" max="100" value="72">72%</meter>
+                    </div>
+                    <div class="layer">
+                        <h3>STEMBridge</h3>
+                        <p>I built STEMBridge with Java, Spring Boot, and Angular. It weighs seven factors and shows students why a mentor fits. Try changing a student’s schedule to see how the rankings shift.</p>
+                        <button type="button" class="demo-toggle" aria-expanded="false" aria-controls="match-demo" hidden>Try a sample match <span aria-hidden="true">▾</span></button>
+                    </div>
+                    <div class="match-demo" id="match-demo" role="group" aria-labelledby="demo-title" hidden>
+                        <p class="demo-label">Sample match</p>
+                        <h4 id="demo-title">Would you recommend this mentor?</h4>
+                        <p class="demo-scenario">A student wants help with algebra. Which mentor would you recommend?</p>
+                        <p class="demo-student">Student is free: <strong id="demo-times"></strong></p>
+                        <ol class="mentors"></ol>
+                        <div class="demo-result" id="demo-result" hidden></div>
+                        <div class="demo-actions">
+                            <button type="button" class="demo-whatif" hidden>What if the student drops Tuesdays?</button>
+                            <button type="button" class="demo-replay" hidden>Replay</button>
+                        </div>
+                        <p class="demo-note">Fictional mentors and made-up scores. Each total adds subject fit (30), schedule (20), and five other factors (50).</p>
+                        <p class="sr-only" id="demo-live" role="status" aria-live="polite"></p>
+                    </div>
+                </article>
+                <article class="work">
+                    <div class="chat-preview" aria-label="Example conversation">
+                        <small>TUTORLY AI &nbsp; / &nbsp; EXAMPLE</small>
+                        <p>Why is 0.5 × 0.5 smaller than 0.5?</p>
+                        <p>Multiplying by 0.5 means taking half. Half of 0.5 is 0.25.</p>
+                    </div>
                     <div class="layer">
                         <h3>Tutorly AI</h3>
-                        <p>Tutorly AI is a smart learning helper that gives students one-on-one help, explains tough topics in a clear way, and answers their school questions.</p>
-                        <a href="https://galaxytennis2011.github.io/Tutorly-AI/"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <p>A study assistant that lets students ask a question, get an explanation, and follow up when a topic still feels unclear.</p>
+                        <a href="https://galaxytennis2011.github.io/Tutorly-AI/">Try Tutorly AI ↗</a>
                     </div>
-                </div>
-                <div class="work">
-                    <img src="work-2.png">
-                    <div class="layer">
-                        <h3>Music App</h3>
-                        <p>The app connects you to the talented people around the world. Download it from the play store.</p>
-                        <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
-                <div class="work">
-                    <img src="work-3.png">
-                    <div class="layer">
-                        <h3>Online Shopping App</h3>
-                        <p>The app connects you to the talented people around the world. Download it from the play store.</p>
-                        <a href="#"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                    </div>
-                </div>
+                </article>
             </div>
-            <a href="#" class="btn">See More</a>
         </div>
     </div>
-
-    <!--Pictures-->
-
-        <div id="pictures">
-            <div class="container">
-                <h1 class="sub-title">Pictures on Me</h1>
-                <div class="gallery" id="gallery">
-                    <div class="img-box"><h3>Dubai</h3></div>
-                    <div class="img-box"><h3>India</h3></div>
-                    <div class="img-box"><h3>Italy</h3></div>
-                    <div class="img-box"><h3>New York</h3></div>
-                    <div class="img-box"><h3>Los Angeles</h3></div>
-                    <div class="img-box"><h3>Singapore</h3></div>
-                </div>
-            </div>
-        </div>
 
     <!--Contact-->
 
@@ -167,96 +190,28 @@
         <div class="container">
             <div class="row">
                 <div class="contact-left">
-                    <h1 class="sub-title">Contact Me</h1>
-                    <p><i class="fas fa-paper-plane"></i> aaryanpatel042011@gmail.com</p>
-                    <p><i class="fa-solid fa-square-phone"></i> +1 945-210-4584</p>
-                    <div class="social-icons">
-                        <a href="https://facebook.com/"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="https://twitter.com/"><i class="fa-brands fa-twitter-square"></i></a>
-                        <a href="https://instagram.com/"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://linkedin.com/"><i class="fa-brands fa-linkedin"></i></a>
-                    </div>
+                    <h2 class="sub-title">Contact Me</h2>
+                    <p><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10 22 2l-8 20-3-9zM11 13 22 2"/></svg> <a href="mailto:aaryanpatel042011@gmail.com">aaryanpatel042011@gmail.com</a></p>
+                    <p><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q5 18 3 8q-1-5 2-5Z"/></svg> <a href="tel:+19452104584">+1 945-210-4584</a></p>
                     <a href="my-cv.pdf" download class="btn btn2">Download CV</a>
                 </div>
                 <div class="contact-right">
                     <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btn btn2">Submit</button>
+                        <input type="text" name="Name" aria-label="Your Name" placeholder="Your Name" required>
+                        <input type="email" name="Email" aria-label="Your Email" placeholder="Your Email" required>
+                        <textarea name="Message" rows="4" aria-label="Your Message" placeholder="Your Message"></textarea>
+                        <button type="submit" class="btn btn2">Send message ↗</button>
                     </form>
-                    <span id="msg"></span>
+                    <span id="msg" role="status"></span>
                 </div>
             </div>
         </div>
         <div class="copyright">
-            <p>copyright © Aaryan</p>
+            <p>© Aaryan Patel &nbsp; · &nbsp; <a href="#header">Back to top ↑</a></p>
         </div>
     </div>
 
-    <script>
-        var tablinks = document.getElementsByClassName("tab-links");
-        var tabcontents = document.getElementsByClassName("tab-contents");
-
-        function opentab(tabname){
-            for(tablink of tablinks){
-                tablink.classList.remove("active-link");
-            }
-            for (tabcontent of tabcontents) {
-                tabcontent.classList.remove("active-tab");
-            }
-            event.currentTarget.classList.add("active-link");
-            document.getElementById(tabname).classList.add("active-tab");
-        }
-
-
-    </script>
-
-    <script>
-        var sidemenu = document.getElementById("sidemenu");
-
-        function openmenu(){
-            sidemenu.style.right = "0";
-        }
-        function openmenu() {
-            sidemenu.style.right = "-200px";
-        }
-
-    </script>
-
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-
-    <script>
-
-        var typed = new Typed(".auto-type", {
-            strings: [" Python/Web Coder", "Tennis Player", "Middle Schooler", "Debate Participant"],
-            typeSpeed:160,
-            backSpeed: 160,
-            loop: true
-        })
-
-    </script>
-
-    <script>
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwm_G5kSR5d4FwxOSLl-bzzaAqGA1mIJbwi_yVpv5tqey_-FCm3zHMXLa56pH1Pn2WZ/exec'
-        const form = document.forms['submit-to-google-sheet']
-        const msg = document.getElementById("msg")
-
-        form.addEventListener('submit', e => {
-            e.preventDefault()
-            fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-                .then(response => {
-                    msg.innerHTML = "Message sent successfully"
-                    setTimeout(function(){
-                        msg.innerHTML = ""
-                    }, 5000)
-                })
-                form.reset()
-
-                .catch(error => console.error('Error!', error.message))
-        })
-    </script>
-
+    <script src="portfolio.js?v=12"></script>
 </body>
 </html>
 
