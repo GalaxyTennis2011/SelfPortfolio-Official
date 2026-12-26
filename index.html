@@ -213,7 +213,7 @@
 
     <script src="portfolio.js?v=14"></script>
     <script>
-        if (new URLSearchParams(location.search).get('studio') === '1') {
+        if (new URLSearchParams(location.search).get('studio') !== '0') {
             const style = document.createElement('link');
             style.rel = 'stylesheet';
             style.href = 'studio.css?v=15';
