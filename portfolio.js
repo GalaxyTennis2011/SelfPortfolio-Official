@@ -1,45 +1,3 @@
-const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const effectsLink = document.querySelector('.effects-link');
-const preference = new URLSearchParams(location.search).get('effects');
-let forceEffects = preference === 'on';
-try {
-    if (preference === 'on') localStorage.setItem('portfolio-effects', 'on');
-    if (preference === 'system') localStorage.removeItem('portfolio-effects');
-    if (!preference) forceEffects = localStorage.getItem('portfolio-effects') === 'on';
-} catch { /* The current URL still works when browser storage is unavailable. */ }
-
-const motion = {
-    get matches() { return systemMotion.matches && !forceEffects; }
-};
-document.documentElement.classList.toggle('effects-on', forceEffects);
-function updateEffectsLink() {
-    effectsLink.hidden = !systemMotion.matches;
-    effectsLink.textContent = forceEffects ? 'Use system motion' : 'Enable effects';
-    effectsLink.href = forceEffects ? '?effects=system' : '?effects=on';
-}
-updateEffectsLink();
-systemMotion.addEventListener('change', updateEffectsLink);
-
-// A direct effects preview also works when browser styles disable CSS animations.
-if (forceEffects) {
-    const target = document.querySelector('.roles .auto-type');
-    const words = Array.from(document.querySelectorAll('.auto-type'), item => item.textContent);
-    let word = 0;
-    let deleting = true;
-    function tick() {
-        const length = target.textContent.length + (deleting ? -1 : 1);
-        target.textContent = words[word].slice(0, length);
-        if (!length) {
-            word = (word + 1) % words.length;
-            deleting = false;
-        } else if (length === words[word].length) {
-            deleting = true;
-        }
-        setTimeout(tick, length === words[word].length ? 1200 : deleting ? 35 : 72);
-    }
-    setTimeout(tick, 600);
-}
-
 const scriptURL = 'https://script.google.com/macros/s/AKfycbwm_G5kSR5d4FwxOSLl-bzzaAqGA1mIJbwi_yVpv5tqey_-FCm3zHMXLa56pH1Pn2WZ/exec';
 
 const menu = document.querySelector('#sidemenu');
@@ -115,7 +73,7 @@ form.onsubmit = async event => {
 
 document.querySelectorAll('.services-list > div, .work').forEach(card => {
     card.addEventListener('pointermove', event => {
-        if (motion.matches || event.pointerType !== 'mouse') return;
+        if (event.pointerType !== 'mouse') return;
         const bounds = card.getBoundingClientRect();
         card.style.setProperty('--tilt', ((event.clientX - bounds.left) / bounds.width - .5) * 7 + 'deg');
         card.style.setProperty('--light-x', event.clientX - bounds.left + 'px');
@@ -154,7 +112,7 @@ function createReveal() {
     let idleTimer;
     function queueSweep() {
         clearTimeout(idleTimer);
-        if (!visible || motion.matches) return;
+        if (!visible) return;
         idleTimer = setTimeout(() => {
             intro = performance.now();
             previous = null;
@@ -163,7 +121,7 @@ function createReveal() {
     }
 
     function schedule() {
-        if (visible && !frame && width && !motion.matches) frame = requestAnimationFrame(draw);
+        if (visible && !frame && width) frame = requestAnimationFrame(draw);
     }
 
     function resize() {
@@ -204,7 +162,6 @@ function createReveal() {
     function draw(time) {
         frame = 0;
         ctx.clearRect(0, 0, width, height);
-        if (motion.matches) return;
         const age = time - intro;
         if (age >= 0 && age < 1300) {
             const t = age / 1300;
@@ -243,7 +200,7 @@ function createReveal() {
     }
 
     function follow(event) {
-        if (!width || motion.matches) return;
+        if (!width) return;
         const box = background.getBoundingClientRect();
         const x = event.clientX - box.left;
         const y = event.clientY - box.top;
@@ -261,7 +218,6 @@ function createReveal() {
     hero.addEventListener('pointermove', follow, { passive: true });
     hero.addEventListener('pointerdown', follow, { passive: true });
     hero.addEventListener('pointerleave', () => previous = null);
-    systemMotion.addEventListener('change', () => { if (photo.naturalWidth) resize(); });
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         if (!visible) clearTimeout(idleTimer);
@@ -430,8 +386,7 @@ createReveal();
         const explanation = "Maya is still the stronger subject match. Leo moves ahead because he can meet at both of the student's remaining times.";
         show(`Without Tuesdays, Maya shares one time with the student (${names(maya.s.shared)}). Her schedule score drops from ${baseline.maya.schedule} to ${maya.s.schedule} and her total from ${baseline.maya.total} to ${maya.s.total}. Leo's availability is unchanged, so his total stays ${cards[1].s.total}.`, explanation);
         say(`Schedule changed. Ranking updated, ${standing()}. ${explanation}`);
-        if (motion.matches) reorder(false);
-        else timers.push(setTimeout(() => reorder(true), 500));
+        timers.push(setTimeout(() => reorder(true), 500));
     }
 
     function reset() {
@@ -472,7 +427,7 @@ createReveal();
         };
         // Morph the card to its new size when the browser supports view transitions.
         // The transition waits for a rendered frame, so apply directly if it hasn't started soon.
-        if (document.startViewTransition && !motion.matches) {
+        if (document.startViewTransition) {
             const latest = toggle.getAttribute('aria-expanded');
             document.startViewTransition(apply);
             setTimeout(() => { if (toggle.getAttribute('aria-expanded') === latest) apply(); }, 250);
@@ -526,7 +481,6 @@ createReveal();
     dock.addEventListener('focusout', request);
     document.fonts?.ready.then(() => { place(); });
     dock.addEventListener('pointermove', event => {
-        if (motion.matches) return;
         const bounds = dock.getBoundingClientRect();
         dock.style.setProperty('--sx', event.clientX - bounds.left + 'px');
     });

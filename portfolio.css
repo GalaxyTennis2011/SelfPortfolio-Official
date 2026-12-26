@@ -88,13 +88,7 @@ nav a:hover::after, .story:hover::after, .active-link::after, .tab-links:hover::
     white-space: nowrap;
     overflow: hidden;
     font: inherit;
-}
-@media (prefers-reduced-motion: reduce) { .roles .auto-type:nth-child(2) { width: auto; } }
-@media (prefers-reduced-motion: no-preference) {
-    .roles .auto-type {
-        width: 0;
-        animation: type-role 12s steps(var(--letters), end) var(--delay) infinite;
-    }
+    animation: type-role 12s steps(var(--letters), end) var(--delay) infinite;
 }
 /* Each line types, holds and erases within its three-second window. */
 @keyframes type-role {
@@ -481,30 +475,4 @@ form button { justify-self: start; }
     .contact-left p { font-size: 14px; }
     #dock { bottom: 12px; }
     #dock a { padding: 9px 1.85vw; font-size: clamp(11px, 3vw, 14px); }
-}
-@media (prefers-reduced-motion: reduce) {
-    html:not(.effects-on) { scroll-behavior: auto; }
-    html:not(.effects-on) :is(*), html:not(.effects-on) *::before, html:not(.effects-on) *::after { transition: none !important; animation: none !important; }
-    html:not(.effects-on) :is(.preview,.chat-preview,.explore,.btn,.layer a) { transform: none; }
-}
-
-.effects-link {
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    border-radius: 30px;
-    border: 1px solid var(--pink);
-    background: #161119e6;
-}
-.effects-on .roles .auto-type { display: none; animation: none; }
-.effects-on .roles .auto-type:nth-child(2) {
-    display: block;
-    width: fit-content;
-    min-height: 1.35em;
-    border-right: 2px solid var(--orange);
-}
-@media (prefers-reduced-motion: reduce) {
-    html:not(.effects-on) .services-list > div::after,
-    html:not(.effects-on) .work::after { display: none; }
 }
